@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crc"
+version = "1.0.0"
+description = "Synchronous colorectal cancer prediction in acute diverticulitis: LR, Lasso and RF pipelines"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scikit-learn>=1.4,<1.8",
+    "scipy",
+    "matplotlib",
+    "shap",
+    "openpyxl",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

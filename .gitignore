@@ -1,0 +1,19 @@
+# Patient data never leaves the local machine
+data/*
+!data/README.md
+!data/.gitkeep
+*.xlsx
+*.xls
+*.csv
+*.docx
+
+# Generated results
+outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
