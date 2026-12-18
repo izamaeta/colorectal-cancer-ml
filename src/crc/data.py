@@ -7,8 +7,11 @@ from sklearn.model_selection import train_test_split
 from . import config
 
 
-def load_dataset(path, target=config.TARGET):
-    """Load features X (DataFrame) and binary target y (ndarray)."""
+def load_dataset(path, target=config.TARGET, drop_treatment=False):
+    """Load features X (DataFrame) and binary target y (ndarray).
+
+    drop_treatment removes the TEDAVİ_* columns from X.
+    """
     path = Path(path)
     if not path.exists():
         raise FileNotFoundError(
@@ -18,6 +21,8 @@ def load_dataset(path, target=config.TARGET):
     df = pd.read_excel(path) if path.suffix.lower() in {".xlsx", ".xls"} else pd.read_csv(path)
     y = df[target].astype(int).values
     X = df.drop(columns=[target])
+    if drop_treatment:
+        X = X.drop(columns=[c for c in X.columns if c.startswith(config.TREATMENT_PREFIX)])
     return X, y
 
 

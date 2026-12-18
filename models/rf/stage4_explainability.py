@@ -25,7 +25,7 @@ def main():
     out = config.stage_dir(args.out, "rf", "stage4")
     params = load_json(args.out / "rf" / "stage2" / "best_params.json")
     preds = pd.read_csv(args.out / "rf" / "stage3" / "predictions.csv")
-    X, y = data.load_dataset(args.data)
+    X, y = data.load_dataset(args.data, drop_treatment=args.drop_treatment)
     X_tr, X_te, y_tr, y_te = data.split(X, y)
     features = list(X.columns)
 

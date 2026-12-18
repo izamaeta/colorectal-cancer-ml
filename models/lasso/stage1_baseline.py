@@ -11,7 +11,7 @@ NAME = "Lasso"
 def main():
     args = config.build_parser(__doc__).parse_args()
     out = config.stage_dir(args.out, "lasso", "stage1")
-    X, y = data.load_dataset(args.data)
+    X, y = data.load_dataset(args.data, drop_treatment=args.drop_treatment)
     X_tr, X_te, y_tr, y_te = data.split(X, y)
     data.print_split(NAME, "Stage 1 baseline", X_tr, X_te, y_tr, y_te)
     features = list(X.columns)

@@ -12,7 +12,7 @@ def main():
     args = config.build_parser(__doc__).parse_args()
     out = config.stage_dir(args.out, "lr", "stage4")
     params = load_json(args.out / "lr" / "stage2" / "best_params.json")
-    X, y = data.load_dataset(args.data)
+    X, y = data.load_dataset(args.data, drop_treatment=args.drop_treatment)
     X_tr, X_te, y_tr, y_te = data.split(X, y)
     features = list(X.columns)
 

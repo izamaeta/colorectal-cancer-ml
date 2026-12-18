@@ -55,6 +55,9 @@ bash scripts/run_all.sh
 
 # or a single stage
 python models/rf/stage2_tuning_calibration.py --data data/standartize_veri.xlsx --out outputs
+
+# without the treatment columns (see docs/design.md)
+bash scripts/run_all.sh --drop-treatment --out outputs/no_treatment
 ```
 
 Stages 3 and 4 read `outputs/<model>/stage2/best_params.json`, so run stage 2 first.

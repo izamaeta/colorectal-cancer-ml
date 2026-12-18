@@ -6,6 +6,12 @@
 - Tumors are a small minority, so every model uses `class_weight="balanced"` instead of resampling.
 - Hyperparameters are chosen by 5-fold stratified CV on the training set only, scored by ROC AUC.
 
+## Treatment variables
+
+- Treatment (`TEDAVİ_*`) is decided after the diagnostic work-up and can reflect the clinician's suspicion of malignancy, so as a predictor it may leak outcome information.
+- On the study data the final Lasso sets every treatment coefficient to zero; logistic regression and random forest keep them.
+- `--drop-treatment` removes these columns in every stage, so all three models can be rerun and compared without them. Use a separate `--out` directory to keep both runs.
+
 ## Threshold
 
 - With a rare positive class, 0.5 on a balanced or calibrated model misses most tumors.

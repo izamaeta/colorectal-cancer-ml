@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 
 TARGET = "TÜMÖR"
+TREATMENT_PREFIX = "TEDAVİ_"
 RANDOM_STATE = 42
 TEST_SIZE = 0.30
 N_SPLITS_CV = 5
@@ -14,12 +15,14 @@ DEFAULT_OUT = Path("outputs")
 
 
 def build_parser(description):
-    """Return a parser with the shared --data and --out arguments."""
+    """Return a parser with the shared --data, --out and --drop-treatment arguments."""
     p = argparse.ArgumentParser(description=description)
     p.add_argument("--data", type=Path, default=DEFAULT_DATA,
                    help="Dataset path (.xlsx or .csv).")
     p.add_argument("--out", type=Path, default=DEFAULT_OUT,
                    help="Root output directory.")
+    p.add_argument("--drop-treatment", action="store_true",
+                   help="Remove the TEDAVİ_* treatment columns before training.")
     return p
 
 
