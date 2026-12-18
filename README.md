@@ -1,5 +1,7 @@
 # Synchronous Colorectal Cancer Prediction in Acute Diverticulitis
 
+[![tests](https://github.com/izamaeta/colorectal-cancer-ml/actions/workflows/tests.yml/badge.svg)](https://github.com/izamaeta/colorectal-cancer-ml/actions/workflows/tests.yml)
+
 Machine learning pipelines that estimate the risk of synchronous colorectal cancer
 in patients presenting with acute diverticulitis, from routinely available clinical
 and abdominal CT variables.
@@ -40,6 +42,7 @@ models/rf/
 models/compare/   cross-model comparison
 scripts/          synthetic data generator, run_all.sh
 tests/            pytest suite on synthetic data
+.github/          CI workflow
 data/             local only, see data/README.md
 docs/design.md    rationale for the methodological choices
 docs/figures/     figures shown in this README
