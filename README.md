@@ -103,6 +103,13 @@ On the held-out test set (n = 80), all three models reached an AUROC between
 |---|---|
 | ![RF SHAP](docs/figures/rf_shap_beeswarm.png) | ![Top-5 importance](docs/figures/top5_importance_heatmap.png) |
 
+## Limitations
+
+- **Small test set:** the held-out set has 80 patients, 11 of them with cancer. Confidence intervals are wide, and the AUROC differences between the three models are not meaningful at this size.
+- **Single centre, retrospective:** all patients come from one hospital and there is no external validation, so performance elsewhere is unknown.
+- **Treatment variables:** logistic regression and random forest use treatment (`TEDAVİ_*`) as a predictor. Treatment is chosen after the diagnostic work-up, so it can carry information about the outcome. On the study data the Lasso penalty sets all treatment coefficients to zero. `--drop-treatment` reruns every model without them (see [docs/design.md](docs/design.md)).
+- **Different thresholds in the waterfall plots:** logistic regression picks its SHAP waterfall cases at 0.5 on the uncalibrated model, while Lasso and random forest use the Youden threshold of the calibrated model.
+
 ## Credits
 
 Biruni University Computer Engineering graduation project, supervised by
