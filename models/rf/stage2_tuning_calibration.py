@@ -14,6 +14,8 @@ PARAM_GRID = {
     "min_samples_leaf": [1, 2, 5],
     "max_features": ["sqrt", "log2"],
 }
+QUICK_GRID = {"n_estimators": [50], "max_depth": [None, 5], "min_samples_leaf": [1, 2],
+              "max_features": ["sqrt"]}
 
 
 def grid_heatmap(res, best, path):
@@ -41,7 +43,8 @@ def main():
     X_tr, X_te, y_tr, y_te = data.split(X, y)
     data.print_split(NAME, "Stage 2 tuning", X_tr, X_te, y_tr, y_te)
 
-    gs = GridSearchCV(rf_classifier(), PARAM_GRID, scoring="roc_auc", cv=evaluate.skf(),
+    grid = QUICK_GRID if config.QUICK else PARAM_GRID
+    gs = GridSearchCV(rf_classifier(), grid, scoring="roc_auc", cv=evaluate.skf(),
                       return_train_score=True)
     gs.fit(X_tr.values, y_tr)
     res = pd.DataFrame(gs.cv_results_)

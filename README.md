@@ -39,6 +39,7 @@ models/lasso/
 models/rf/
 models/compare/   cross-model comparison
 scripts/          synthetic data generator, run_all.sh
+tests/            pytest suite on synthetic data
 data/             local only, see data/README.md
 docs/design.md    rationale for the methodological choices
 docs/figures/     figures shown in this README
@@ -65,6 +66,17 @@ All results go to `outputs/<model>/<stage>/`, which is git-ignored.
 
 The clinical data cannot be shared. To try the code, generate a random dataset with
 the same schema (see [data/README.md](data/README.md)).
+
+## Tests
+
+```bash
+pip install -e ".[test]"
+pytest
+```
+
+The tests run every stage of every model on a small synthetic dataset, with and
+without `--drop-treatment`. `CRC_QUICK=1` (set by the tests) cuts the bootstrap to
+50 resamples and the random forest grid to four combinations.
 
 ## Data
 

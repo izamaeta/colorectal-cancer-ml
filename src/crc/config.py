@@ -1,5 +1,6 @@
 """Experiment constants, CLI arguments and output directories."""
 import argparse
+import os
 from pathlib import Path
 
 TARGET = "TÜMÖR"
@@ -7,7 +8,8 @@ TREATMENT_PREFIX = "TEDAVİ_"
 RANDOM_STATE = 42
 TEST_SIZE = 0.30
 N_SPLITS_CV = 5
-N_BOOTSTRAP = 1000
+QUICK = os.environ.get("CRC_QUICK") == "1"  # smoke-test mode: fewer resamples, small RF grid
+N_BOOTSTRAP = 50 if QUICK else 1000
 DCA_THRESHOLDS = (0.01, 0.51, 0.01)
 
 DEFAULT_DATA = Path("data/standartize_veri.xlsx")
